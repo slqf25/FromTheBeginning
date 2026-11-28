@@ -71,6 +71,10 @@ export function youtubeEmbedUrl(value?: string | null) {
       const id = url.searchParams.get("v");
       if (id) return `https://www.youtube.com/embed/${id}`;
       if (url.pathname.startsWith("/embed/")) return value;
+      if (url.pathname.startsWith("/shorts/")) {
+        const shortsId = url.pathname.split("/").filter(Boolean)[1];
+        if (shortsId) return `https://www.youtube.com/embed/${shortsId}`;
+      }
     }
     if (url.hostname.includes("vimeo.com")) {
       const id = url.pathname.split("/").filter(Boolean).pop();
