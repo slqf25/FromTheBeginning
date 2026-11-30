@@ -5,6 +5,7 @@ export const participants = pgTable("participants", {
   id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull(),
   email: text("email").notNull(),
+  invitedBy: text("invited_by"),
   sessionToken: text("session_token").notNull(),
   remindersEnabled: boolean("reminders_enabled").notNull().default(true),
   giftCollectedAt: timestamp("gift_collected_at", { withTimezone: true }),

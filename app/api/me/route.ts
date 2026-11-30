@@ -16,5 +16,5 @@ export async function GET() {
   const openWeeks = openWeekNumbers(runtime);
   const currentWeek = openWeeks.length === 1 ? openWeeks[0] : null;
   const videoUrls = Object.fromEntries(videoRows.map((row) => [String(row.week), youtubeEmbedUrl(row.videoUrl)]).filter((entry) => entry[1]));
-  return Response.json({ participant: participant ? { id: participant.id, name: participant.name, email: participant.email, checkins: checkinRows.map((row) => row.week), remindersEnabled: participant.remindersEnabled } : null, videoUrls, availableWeeks, openWeeks, currentWeek, nextTransitionAt: nextCampaignTransition(runtime) });
+  return Response.json({ participant: participant ? { id: participant.id, name: participant.name, email: participant.email, invitedBy: participant.invitedBy, checkins: checkinRows.map((row) => row.week), remindersEnabled: participant.remindersEnabled } : null, videoUrls, availableWeeks, openWeeks, currentWeek, nextTransitionAt: nextCampaignTransition(runtime) });
 }

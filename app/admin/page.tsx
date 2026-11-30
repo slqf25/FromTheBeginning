@@ -20,7 +20,7 @@ export default async function AdminPage() {
   ]);
   const rows = people.map((person) => {
     const records = allCheckins.filter((item) => item.participantId === person.id);
-    return { id: person.id, name: person.name, email: person.email, remindersEnabled: person.remindersEnabled, createdAt: person.createdAt.toISOString(), checkins: records.map((item) => item.week), gift: records.length === 4 ? "large" as const : records.length > 0 ? "small" as const : "none" as const, giftCollectedAt: person.giftCollectedAt ? person.giftCollectedAt.toISOString() : null };
+    return { id: person.id, name: person.name, email: person.email, invitedBy: person.invitedBy, remindersEnabled: person.remindersEnabled, createdAt: person.createdAt.toISOString(), checkins: records.map((item) => item.week), gift: records.length === 4 ? "large" as const : records.length > 0 ? "small" as const : "none" as const, giftCollectedAt: person.giftCollectedAt ? person.giftCollectedAt.toISOString() : null };
   });
   const giftCollectionOpen = availableWeekNumbers(process.env).includes(4);
   return <AdminDashboard rows={rows} videos={videos} adminName={admin.displayName || admin.email} isDeveloper={admin.role === "developer"} giftCollectionOpen={giftCollectionOpen} />;

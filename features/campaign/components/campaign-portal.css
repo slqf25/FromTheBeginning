@@ -21,6 +21,8 @@
 .profile-dropdown { position:absolute; top:calc(100% + 10px); left:0; z-index:30; min-width:240px; background:rgba(246,246,248,.96); border:1px solid rgba(255,255,255,.58); border-radius:16px; box-shadow:0 20px 50px rgba(0,0,0,.28); -webkit-backdrop-filter:blur(30px); backdrop-filter:blur(30px); padding:8px; display:grid; gap:2px; color:#27334a; }
 .profile-dropdown-item { display:flex; align-items:center; gap:9px; width:100%; border:0; border-radius:10px; background:none; padding:11px 12px; font-size:13px; text-align:left; cursor:pointer; color:inherit; }
 .profile-dropdown-item:hover { background:rgba(18,38,65,.07); }
+.profile-dropdown-invited-by { cursor:default; color:#6b6058; font-size:12px; border-bottom:1px solid rgba(18,38,65,.08); border-radius:0; padding-bottom:13px; margin-bottom:4px; }
+.profile-dropdown-invited-by:hover { background:none; }
 .profile-dropdown .consent input { width:16px; height:16px; flex:0 0 auto; }
 .topbar-title { justify-self:center; }
 .contact-link { display:flex; align-items:center; gap:8px; font-size:12px; letter-spacing:.08em; color:rgba(255,255,255,.82); }

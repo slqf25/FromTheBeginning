@@ -28,9 +28,11 @@ export async function POST(request: Request) {
     const existing = await db.select().from(participants).where(eq(participants.email, email)).limit(1);
     const id = existing[0]?.id ?? crypto.randomUUID();
     const sessionToken = crypto.randomUUID();
-    await db.insert(participants).values({ id, name, email, sessionToken, remindersEnabled }).onConflictDoUpdate({
+    const submittedInvitedBy = String(data.get("invitedBy") || "").trim().slice(0, 120) || null;
+    const invitedBy = submittedInvitedBy ?? existing[0]?.invitedBy ?? null;
+    await db.insert(participants).values({ id, name, email, invitedBy, sessionToken, remindersEnabled }).onConflictDoUpdate({
       target: participants.email,
-      set: { name, sessionToken, remindersEnabled, updatedAt: new Date() },
+      set: { name, invitedBy, sessionToken, remindersEnabled, updatedAt: new Date() },
     });
     (await cookies()).set(SESSION_COOKIE, sessionToken, { httpOnly: true, secure: new URL(request.url).protocol === "https:", sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 120 });
     return Response.json({ ok: true });
